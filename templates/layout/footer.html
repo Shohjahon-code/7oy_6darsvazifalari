@@ -1,0 +1,50 @@
+<footer class="mt-auto border-t border-white/8 bg-dark-800/60 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-primary-400/20 border border-primary-400/30 flex items-center justify-center text-primary-400 font-bold text-sm">
+                    &lt;/&gt;
+                </div>
+                <span class="font-bold text-lg text-white">
+                    Bekzod<span class="text-primary-400">Dev</span>
+                </span>
+            </div>
+
+            <!-- Nav Links -->
+            <div class="flex items-center gap-6 text-sm">
+                <a href="{% url 'about' %}" class="text-gray-400 hover:text-primary-400 transition">
+                    Men haqimda
+                </a>
+                <a href="{% url 'projects' %}" class="text-gray-400 hover:text-primary-400 transition">
+                    Loyihalar
+                </a>
+                <a href="{% url 'plans' %}" class="text-gray-400 hover:text-primary-400 transition">
+                    Reja
+                </a>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="flex items-center gap-3">
+                <a href="https://github.com/" target="_blank"
+                   class="w-9 h-9 rounded-lg bg-white/5 hover:bg-primary-400/20 border border-white/10 hover:border-primary-400/40 flex items-center justify-center text-gray-400 hover:text-primary-400 transition">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://t.me/" target="_blank"
+                   class="w-9 h-9 rounded-lg bg-white/5 hover:bg-primary-400/20 border border-white/10 hover:border-primary-400/40 flex items-center justify-center text-gray-400 hover:text-primary-400 transition">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="https://linkedin.com/" target="_blank"
+                   class="w-9 h-9 rounded-lg bg-white/5 hover:bg-primary-400/20 border border-white/10 hover:border-primary-400/40 flex items-center justify-center text-gray-400 hover:text-primary-400 transition">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="mt-8 pt-6 border-t border-white/5 text-center text-gray-500 text-sm">
+            &copy; <span id="current-year"></span> BekzodDev. Barcha huquqlar himoyalangan.
+        </div>
+    </div>
+</footer>

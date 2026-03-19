@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}Loyihalar — BekzodDev{% endblock %}
+
+{% block hero %}
+<section class="relative pt-32 pb-16 overflow-hidden">
+    <div class="blob w-80 h-80 bg-primary-400 top-0 -right-20 opacity-10"></div>
+    <div class="absolute inset-0 opacity-[0.03]"
+         style="background-image: radial-gradient(circle, #38bdf8 1px, transparent 1px); background-size: 36px 36px;">
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center">
+            <div class="inline-flex items-center gap-2 bg-primary-400/10 border border-primary-400/25 rounded-full px-4 py-1.5 text-primary-400 text-sm font-medium mb-5">
+                <i class="fas fa-code"></i> Portfolio
+            </div>
+            <h1 class="text-5xl font-extrabold text-white mb-4">Loyihalarim</h1>
+            <p class="text-gray-400 text-lg max-w-xl mx-auto">
+                Django, Python va boshqa texnologiyalar bilan yaratgan ishlarim
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block main %}
+<section class="pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {% if projects %}
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for project in projects %}
+            <div class="glass-card rounded-2xl border border-white/8 overflow-hidden flex flex-col group">
+
+                <!-- Image -->
+                <div class="img-zoom-container h-44 bg-gradient-to-br from-dark-700 to-dark-800 relative">
+                    {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}"
+                             class="w-full h-full object-cover">
+                    {% else %}
+                        <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-code text-5xl text-primary-400/25"></i>
+                        </div>
+                    {% endif %}
+
+                    <!-- Status badge -->
+                    <div class="absolute top-3 right-3">
+                        <span class="badge-{{ project.status }} text-xs font-semibold px-2.5 py-1 rounded-full">
+                            {% if project.status == 'completed' %}Tugallangan
+                            {% elif project.status == 'in_progress' %}Jarayonda
+                            {% else %}Rejalashtirilgan{% endif %}
+                        </span>
+                    </div>
+
+                    {% if project.is_featured %}
+                    <div class="absolute top-3 left-3">
+                        <span class="bg-yellow-400/20 text-yellow-400 border border-yellow-400/30 text-xs font-semibold px-2.5 py-1 rounded-full">
+                            <i class="fas fa-star text-[10px]"></i> Featured
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Content -->
+                <div class="p-5 flex flex-col flex-1">
+                    <h3 class="font-bold text-white text-lg mb-2 group-hover:text-primary-400 transition">
+                        {{ project.title }}
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4 flex-1">
+                        {{ project.description|truncatechars:120 }}
+                    </p>
+
+                    <!-- Tech tags -->
+                    {% if project.tech_stack %}
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        {% for tech in project.get_tech_list %}
+                        <span class="bg-primary-400/10 text-primary-400 border border-primary-400/20 text-xs px-2.5 py-0.5 rounded-full font-medium">
+                            {{ tech }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Links -->
+                    <div class="flex gap-3 mt-auto pt-3 border-t border-white/8">
+                        <a href="{% url 'project_detail' project.slug %}"
+                           class="flex-1 text-center bg-primary-400/10 hover:bg-primary-400/20 border border-primary-400/25 text-primary-400 text-sm font-semibold py-2 rounded-lg transition">
+                            Ko'proq &rarr;
+                        </a>
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank"
+                           class="w-9 h-9 flex items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white rounded-lg transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        {% endif %}
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" target="_blank"
+                           class="w-9 h-9 flex items-center justify-center bg-white/5 hover:bg-white/10 border border-white/10 text-gray-400 hover:text-white rounded-lg transition">
+                            <i class="fas fa-external-link-alt text-xs"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <!-- Empty state -->
+        <div class="text-center py-24">
+            <div class="w-24 h-24 rounded-3xl bg-primary-400/10 border border-primary-400/20 flex items-center justify-center mx-auto mb-6 text-primary-400 text-4xl">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Hali loyihalar yo'q</h3>
+            <p class="text-gray-400 mb-8">Admin paneldan loyihalar qo'shing</p>
+            <a href="/admin/"
+               class="bg-primary-400 hover:bg-primary-500 text-white px-6 py-2.5 rounded-xl font-semibold transition shadow-lg shadow-primary-400/25">
+                Admin panel
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

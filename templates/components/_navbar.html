@@ -1,0 +1,113 @@
+<nav class="fixed w-full z-40 glass top-0 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+
+            <!-- Logo -->
+            <a href="{% url 'about' %}" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-primary-400/20 border border-primary-400/30 flex items-center justify-center text-primary-400 font-bold group-hover:bg-primary-400/30 transition">
+                    &lt;/&gt;
+                </div>
+                <span class="font-bold text-xl tracking-tight text-white">
+                    SHAKH<span class="text-primary-400">Developer</span>
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-1">
+                <a href="{% url 'about' %}" data-nav-link
+                   class="text-gray-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-lg font-medium transition flex items-center gap-2">
+                    <i class="fas fa-user-circle text-primary-400 text-sm"></i>
+                    Men haqimda
+                </a>
+                <a href="{% url 'projects' %}" data-nav-link
+                   class="text-gray-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-lg font-medium transition flex items-center gap-2">
+                    <i class="fas fa-code text-primary-400 text-sm"></i>
+                    Loyihalar
+                </a>
+                <a href="{% url 'plans' %}" data-nav-link
+                   class="text-gray-300 hover:text-white hover:bg-white/5 px-4 py-2 rounded-lg font-medium transition flex items-center gap-2">
+                    <i class="fas fa-tasks text-primary-400 text-sm"></i>
+                    Reja
+                </a>
+            </div>
+
+            <!-- Auth Buttons -->
+            <div class="hidden md:flex items-center gap-3">
+                {% if not request.user.is_authenticated %}
+                    <a href="{% url 'login' %}"
+                       class="text-gray-300 hover:text-white font-medium px-4 py-2 rounded-lg hover:bg-white/5 transition">
+                        Kirish
+                    </a>
+                    <a href="{% url 'register' %}"
+                       class="bg-primary-400 hover:bg-primary-500 text-white px-5 py-2.5 rounded-xl font-semibold transition shadow-lg shadow-primary-400/25 text-sm">
+                        Ro'yxatdan o'tish
+                    </a>
+                {% else %}
+                    <a href="{% url 'profile' %}"
+                       class="flex items-center gap-2 text-gray-300 hover:text-primary-400 transition group px-3 py-2 rounded-lg hover:bg-white/5">
+                        <i class="fas fa-user-circle text-2xl group-hover:scale-110 transition"></i>
+                        <span class="text-sm font-medium">{{ request.user.username }}</span>
+                    </a>
+                    <a href="{% url 'logout' %}"
+                       class="text-gray-400 hover:text-red-400 transition font-medium px-3 py-2 rounded-lg hover:bg-red-500/10 text-sm flex items-center gap-1.5">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Chiqish
+                    </a>
+                {% endif %}
+            </div>
+
+            <!-- Mobile toggle -->
+            <button id="menu-toggle-btn" onclick="toggleMenu()"
+                    class="md:hidden text-gray-300 hover:text-white focus:outline-none p-2 rounded-lg hover:bg-white/5 transition">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+         class="md:hidden hidden glass border-t border-white/10 absolute w-full left-0 shadow-2xl">
+        <div class="px-4 py-4 space-y-1 bg-dark-800/95">
+            <a href="{% url 'about' %}" data-nav-link
+               class="flex items-center gap-3 text-gray-300 hover:text-white hover:bg-white/5 px-3 py-2.5 rounded-lg text-base font-medium transition">
+                <i class="fas fa-user-circle text-primary-400 w-5"></i>
+                Men haqimda
+            </a>
+            <a href="{% url 'projects' %}" data-nav-link
+               class="flex items-center gap-3 text-gray-300 hover:text-white hover:bg-white/5 px-3 py-2.5 rounded-lg text-base font-medium transition">
+                <i class="fas fa-code text-primary-400 w-5"></i>
+                Loyihalar
+            </a>
+            <a href="{% url 'plans' %}" data-nav-link
+               class="flex items-center gap-3 text-gray-300 hover:text-white hover:bg-white/5 px-3 py-2.5 rounded-lg text-base font-medium transition">
+                <i class="fas fa-tasks text-primary-400 w-5"></i>
+                Reja
+            </a>
+            <div class="border-t border-white/10 my-2 pt-2">
+                {% if not request.user.is_authenticated %}
+                    <a href="{% url 'login' %}"
+                       class="flex items-center gap-3 text-gray-300 hover:text-white hover:bg-white/5 px-3 py-2.5 rounded-lg text-base font-medium transition">
+                        <i class="fas fa-sign-in-alt text-primary-400 w-5"></i>
+                        Kirish
+                    </a>
+                    <a href="{% url 'register' %}"
+                       class="flex items-center justify-center gap-2 bg-primary-400 hover:bg-primary-500 text-white px-3 py-2.5 rounded-lg text-base font-bold mt-2 transition">
+                        <i class="fas fa-user-plus"></i>
+                        Ro'yxatdan o'tish
+                    </a>
+                {% else %}
+                    <a href="{% url 'profile' %}"
+                       class="flex items-center gap-3 text-gray-300 hover:text-white hover:bg-white/5 px-3 py-2.5 rounded-lg font-medium transition">
+                        <i class="fas fa-user-circle text-primary-400 w-5"></i>
+                        {{ request.user.username }}
+                    </a>
+                    <a href="{% url 'logout' %}"
+                       class="flex items-center gap-3 text-red-400 hover:text-red-300 hover:bg-red-500/10 px-3 py-2.5 rounded-lg font-medium transition">
+                        <i class="fas fa-sign-out-alt w-5"></i>
+                        Chiqish
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

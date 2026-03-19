@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}Reja — BekzodDev{% endblock %}
+
+{% block hero %}
+<section class="relative pt-32 pb-16 overflow-hidden">
+    <div class="blob w-80 h-80 bg-accent-400 top-0 left-10 opacity-10"></div>
+    <div class="absolute inset-0 opacity-[0.03]"
+         style="background-image: radial-gradient(circle, #818cf8 1px, transparent 1px); background-size: 36px 36px;">
+    </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center">
+            <div class="inline-flex items-center gap-2 bg-accent-400/10 border border-accent-400/25 rounded-full px-4 py-1.5 text-accent-400 text-sm font-medium mb-5">
+                <i class="fas fa-tasks"></i> Rejalar
+            </div>
+            <h1 class="text-5xl font-extrabold text-white mb-4">Mening Rejam</h1>
+            <p class="text-gray-400 text-lg max-w-xl mx-auto">
+                O'rganish, loyihalar va karera bo'yicha maqsadlar va ularning holati
+            </p>
+        </div>
+
+        <!-- Progress bar -->
+        {% if total %}
+        <div class="mt-12 max-w-2xl mx-auto">
+            <div class="glass-card rounded-2xl p-6 border border-accent-400/20">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-gray-300 font-medium">Umumiy progress</span>
+                    <span class="text-accent-400 font-bold text-lg">{{ done_count }}/{{ total }}</span>
+                </div>
+                <div class="h-3 bg-dark-700 rounded-full overflow-hidden">
+                    <div class="skill-bar-fill h-full bg-gradient-to-r from-accent-400 to-primary-400 rounded-full w-0"
+                         data-width="{{ progress_pct }}"></div>
+                </div>
+                <div class="flex justify-between mt-2">
+                    <span class="text-xs text-gray-500">{{ done_count }} bajarildi</span>
+                    <span class="text-xs text-accent-400 font-semibold">{{ progress_pct }}%</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}
+
+{% block main %}
+<section class="pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {% if total %}
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4 mb-12">
+            <div class="glass-card rounded-xl p-4 text-center border border-white/8">
+                <div class="text-2xl font-extrabold text-green-400 mb-1">{{ done_count }}</div>
+                <div class="text-xs text-gray-500">Bajarildi</div>
+            </div>
+            <div class="glass-card rounded-xl p-4 text-center border border-white/8">
+                <div class="text-2xl font-extrabold text-yellow-400 mb-1">{{ in_progress|length }}</div>
+                <div class="text-xs text-gray-500">Jarayonda</div>
+            </div>
+            <div class="glass-card rounded-xl p-4 text-center border border-white/8">
+                <div class="text-2xl font-extrabold text-gray-400 mb-1">{{ todo|length }}</div>
+                <div class="text-xs text-gray-500">Kutilmoqda</div>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <!-- In Progress column -->
+            <div>
+                <div class="flex items-center gap-2 mb-5">
+                    <div class="w-8 h-8 rounded-lg bg-yellow-400/15 border border-yellow-400/30 flex items-center justify-center">
+                        <i class="fas fa-spinner text-yellow-400 text-sm"></i>
+                    </div>
+                    <h2 class="font-bold text-white">Jarayonda</h2>
+                    <span class="ml-auto bg-yellow-400/15 text-yellow-400 text-xs font-bold px-2 py-0.5 rounded-full">
+                        {{ in_progress|length }}
+                    </span>
+                </div>
+                <div class="space-y-3">
+                    {% for plan in in_progress %}
+                    <div class="glass-card rounded-xl p-4 border border-yellow-400/15">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-semibold text-white text-sm leading-snug">{{ plan.title }}</h3>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0 bg-white/5 text-gray-400 border border-white/10">
+                                {% if plan.category == 'learning' %}&#128218;
+                                {% elif plan.category == 'project' %}&#128187;
+                                {% elif plan.category == 'career' %}&#127919;
+                                {% else %}&#9889;{% endif %}
+                                {{ plan.get_category_display }}
+                            </span>
+                        </div>
+                        {% if plan.description %}
+                        <p class="text-gray-500 text-xs leading-relaxed mb-2">{{ plan.description }}</p>
+                        {% endif %}
+                        {% if plan.target_date %}
+                        <div class="flex items-center gap-1 text-xs text-gray-500">
+                            <i class="far fa-calendar-alt text-yellow-400/60"></i>
+                            {{ plan.target_date|date:"d.m.Y" }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <div class="glass rounded-xl p-4 border border-white/5 text-center text-gray-600 text-sm">
+                        Hozircha yo'q
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Todo column -->
+            <div>
+                <div class="flex items-center gap-2 mb-5">
+                    <div class="w-8 h-8 rounded-lg bg-gray-400/10 border border-gray-400/20 flex items-center justify-center">
+                        <i class="far fa-circle text-gray-400 text-sm"></i>
+                    </div>
+                    <h2 class="font-bold text-white">Kutilmoqda</h2>
+                    <span class="ml-auto bg-gray-400/10 text-gray-400 text-xs font-bold px-2 py-0.5 rounded-full">
+                        {{ todo|length }}
+                    </span>
+                </div>
+                <div class="space-y-3">
+                    {% for plan in todo %}
+                    <div class="glass-card rounded-xl p-4 border border-white/6">
+                        <div class="flex items-start justify-between gap-2 mb-2">
+                            <h3 class="font-semibold text-white text-sm leading-snug">{{ plan.title }}</h3>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0 bg-white/5 text-gray-400 border border-white/10">
+                                {% if plan.category == 'learning' %}&#128218;
+                                {% elif plan.category == 'project' %}&#128187;
+                                {% elif plan.category == 'career' %}&#127919;
+                                {% else %}&#9889;{% endif %}
+                                {{ plan.get_category_display }}
+                            </span>
+                        </div>
+                        {% if plan.description %}
+                        <p class="text-gray-500 text-xs leading-relaxed mb-2">{{ plan.description }}</p>
+                        {% endif %}
+                        {% if plan.target_date %}
+                        <div class="flex items-center gap-1 text-xs text-gray-500">
+                            <i class="far fa-calendar-alt text-gray-500/60"></i>
+                            {{ plan.target_date|date:"d.m.Y" }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <div class="glass rounded-xl p-4 border border-white/5 text-center text-gray-600 text-sm">
+                        Hozircha yo'q
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Done column -->
+            <div>
+                <div class="flex items-center gap-2 mb-5">
+                    <div class="w-8 h-8 rounded-lg bg-green-400/15 border border-green-400/30 flex items-center justify-center">
+                        <i class="fas fa-check text-green-400 text-sm"></i>
+                    </div>
+                    <h2 class="font-bold text-white">Bajarildi</h2>
+                    <span class="ml-auto bg-green-400/15 text-green-400 text-xs font-bold px-2 py-0.5 rounded-full">
+                        {{ done_count }}
+                    </span>
+                </div>
+                <div class="space-y-3">
+                    {% for plan in done %}
+                    <div class="glass-card rounded-xl p-4 border border-green-400/12 opacity-80">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-semibold text-white text-sm leading-snug line-through decoration-green-400/40">
+                                {{ plan.title }}
+                            </h3>
+                            <i class="fas fa-check-circle text-green-400 text-sm flex-shrink-0 mt-0.5"></i>
+                        </div>
+                        {% if plan.description %}
+                        <p class="text-gray-600 text-xs leading-relaxed mt-1">{{ plan.description }}</p>
+                        {% endif %}
+                    </div>
+                    {% empty %}
+                    <div class="glass rounded-xl p-4 border border-white/5 text-center text-gray-600 text-sm">
+                        Hozircha yo'q
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+
+        {% else %}
+        <!-- Empty state -->
+        <div class="text-center py-24">
+            <div class="w-24 h-24 rounded-3xl bg-accent-400/10 border border-accent-400/20 flex items-center justify-center mx-auto mb-6 text-accent-400 text-4xl">
+                <i class="fas fa-clipboard-list"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-3">Hali rejalar yo'q</h3>
+            <p class="text-gray-400 mb-8">Admin paneldan rejalar qo'shing</p>
+            <a href="/admin/"
+               class="bg-accent-400 hover:bg-accent-500 text-white px-6 py-2.5 rounded-xl font-semibold transition">
+                Admin panel
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}
